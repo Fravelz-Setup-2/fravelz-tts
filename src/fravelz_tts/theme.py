@@ -8,7 +8,7 @@ BG_PANEL = "#0e1a2e"
 BG_CARD = "#122038"
 FG = "#e8f4ff"
 FG_DIM = "#8aa4c0"
-FG_MUTED = "#5a7390"
+FG_MUTED = "#7690ae"
 ACCENT = "#00d4ff"
 ACCENT_BRIGHT = "#5cefff"
 ACCENT_SOFT = "#0d2a3d"
@@ -23,6 +23,20 @@ WINDOW_HEIGHT = 640
 FONT_FAMILY = "JetBrains Mono Nerd Font"
 FONT_FALLBACK = "JetBrains Mono"
 FONT_UI = "Noto Sans"
+
+FONT_PT_APP = 13  # points (QFont); the sizes below are QSS pixels
+FONT_SM = 12
+FONT_BASE = 13
+FONT_SCRIPT = 14
+FONT_TITLE = 18
+
+SPACE_SM = 8
+SPACE_MD = 12
+SPACE_LG = 16
+SPACE_XL = 20
+
+RADIUS_SM = 8
+RADIUS_LG = 10
 
 
 def apply_appearance(app) -> None:
@@ -70,7 +84,7 @@ def stylesheet() -> str:
     QWidget {{
         color: {FG};
         font-family: "{FONT_UI}", sans-serif;
-        font-size: 13px;
+        font-size: {FONT_BASE}px;
     }}
     QWidget#root {{
         background-color: {BG};
@@ -83,17 +97,17 @@ def stylesheet() -> str:
     QLabel#title {{
         color: {ACCENT};
         font-family: "{FONT_FAMILY}", "{FONT_FALLBACK}", monospace;
-        font-size: 18px;
+        font-size: {FONT_TITLE}px;
         font-weight: 600;
         letter-spacing: 0.6px;
     }}
     QLabel#subtitle, QLabel#hint {{
         color: {FG_DIM};
-        font-size: 12px;
+        font-size: {FONT_SM}px;
     }}
     QLabel#status {{
         color: {FG_DIM};
-        font-size: 12px;
+        font-size: {FONT_SM}px;
         padding: 6px 2px;
     }}
     QLabel#status[ok="true"] {{
@@ -106,17 +120,17 @@ def stylesheet() -> str:
         background-color: {BG_PANEL};
         color: {FG};
         border: 1px solid {BORDER};
-        border-radius: 10px;
-        padding: 12px;
+        border-radius: {RADIUS_LG}px;
+        padding: {SPACE_MD}px;
         selection-background-color: {ACCENT};
         selection-color: {ON_PRIMARY};
-        font-size: 14px;
+        font-size: {FONT_SCRIPT}px;
     }}
     QComboBox, QSpinBox {{
         background-color: {BG_CARD};
         color: {FG};
         border: 1px solid {BORDER};
-        border-radius: 8px;
+        border-radius: {RADIUS_SM}px;
         padding: 6px 10px;
         min-height: 28px;
     }}
@@ -136,14 +150,17 @@ def stylesheet() -> str:
     }}
     QRadioButton {{
         color: {FG};
-        spacing: 8px;
+        spacing: {SPACE_SM}px;
     }}
     QRadioButton::indicator {{
         width: 16px;
         height: 16px;
-        border-radius: 8px;
-        border: 2px solid {BORDER_SUBTLE};
+        border-radius: {RADIUS_SM}px;
+        border: 2px solid {FG_MUTED};
         background: {BG_ELEV};
+    }}
+    QRadioButton::indicator:hover {{
+        border-color: {ACCENT_BRIGHT};
     }}
     QRadioButton::indicator:checked {{
         border-color: {ACCENT};
@@ -153,8 +170,8 @@ def stylesheet() -> str:
         background-color: {ACCENT_SOFT};
         color: {ACCENT_BRIGHT};
         border: 1px solid {ACCENT};
-        border-radius: 8px;
-        padding: 8px 16px;
+        border-radius: {RADIUS_SM}px;
+        padding: {SPACE_SM}px {SPACE_LG}px;
         font-weight: 500;
         min-height: 32px;
     }}
@@ -174,11 +191,11 @@ def stylesheet() -> str:
     QPushButton#primary {{
         background-color: {ACCENT};
         color: {ON_PRIMARY};
-        border: none;
         font-weight: 600;
     }}
     QPushButton#primary:hover {{
         background-color: {ACCENT_BRIGHT};
+        border-color: {ACCENT_BRIGHT};
     }}
     QPushButton#primary:disabled {{
         background-color: {BORDER};
@@ -187,7 +204,7 @@ def stylesheet() -> str:
     QFrame#toolbar {{
         background-color: {BG_ELEV};
         border: 1px solid {BORDER};
-        border-radius: 10px;
-        padding: 8px;
+        border-radius: {RADIUS_LG}px;
+        padding: {SPACE_SM}px;
     }}
     """

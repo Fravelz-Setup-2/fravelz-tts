@@ -33,6 +33,10 @@ from fravelz_tts.engines import piper as piper_engine
 from fravelz_tts.paths import default_output_dir
 from fravelz_tts.player import AudioPlayer
 from fravelz_tts.theme import (
+    FONT_PT_APP,
+    FONT_UI,
+    SPACE_MD,
+    SPACE_XL,
     WINDOW_HEIGHT,
     WINDOW_WIDTH,
     apply_appearance,
@@ -95,8 +99,8 @@ class MainWindow(QWidget):
         self._player.error.connect(lambda m: self._set_status(m, error=True))
 
         root = QVBoxLayout(self)
-        root.setContentsMargins(20, 20, 20, 16)
-        root.setSpacing(12)
+        root.setContentsMargins(SPACE_XL, SPACE_XL, SPACE_XL, SPACE_XL)
+        root.setSpacing(SPACE_MD)
 
         title = QLabel("FRAVELZ TTS")
         title.setObjectName("title")
@@ -114,7 +118,7 @@ class MainWindow(QWidget):
         toolbar = QFrame()
         toolbar.setObjectName("toolbar")
         tb = QVBoxLayout(toolbar)
-        tb.setSpacing(10)
+        tb.setSpacing(SPACE_MD)
 
         row_engine = QHBoxLayout()
         row_engine.addWidget(QLabel("Motor:"))
@@ -288,7 +292,7 @@ class MainWindow(QWidget):
 def run() -> int:
     os.environ.setdefault("QT_NO_SYNTHESIZED_BOLD", "1")
     app = QApplication.instance() or QApplication([])
-    font = QFont("Noto Sans", 13)
+    font = QFont(FONT_UI, FONT_PT_APP)
     app.setFont(font)
     apply_appearance(app)
     win = MainWindow()

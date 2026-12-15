@@ -49,6 +49,22 @@ def apply_appearance(app) -> None:
     app.setStyleSheet(stylesheet())
 
 
+def apply_pointer_cursors(root) -> None:
+    """QSS has no `cursor` property: set the hand cursor on clickable widgets."""
+    from PySide6.QtCore import Qt
+    from PySide6.QtWidgets import QAbstractButton, QComboBox, QSpinBox
+
+    hand = Qt.CursorShape.PointingHandCursor
+    for w in root.findChildren(QAbstractButton):
+        w.setCursor(hand)
+    for w in root.findChildren(QComboBox):
+        w.setCursor(hand)
+        w.view().viewport().setCursor(hand)
+    # Arrows only: the inner QLineEdit keeps its own I-beam cursor.
+    for w in root.findChildren(QSpinBox):
+        w.setCursor(hand)
+
+
 def stylesheet() -> str:
     return f"""
     QWidget {{

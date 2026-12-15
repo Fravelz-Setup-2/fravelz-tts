@@ -32,7 +32,12 @@ from fravelz_tts.engines import edge as edge_engine
 from fravelz_tts.engines import piper as piper_engine
 from fravelz_tts.paths import default_output_dir
 from fravelz_tts.player import AudioPlayer
-from fravelz_tts.theme import WINDOW_HEIGHT, WINDOW_WIDTH, apply_appearance
+from fravelz_tts.theme import (
+    WINDOW_HEIGHT,
+    WINDOW_WIDTH,
+    apply_appearance,
+    apply_pointer_cursors,
+)
 from fravelz_tts.voices import EngineKind, Voice, voices_for
 
 
@@ -168,6 +173,7 @@ class MainWindow(QWidget):
         self.btn_save.clicked.connect(self._on_save_as)
         self.btn_folder.clicked.connect(self._on_open_folder)
 
+        apply_pointer_cursors(self)
         self._refresh_voices()
         self._set_status("Listo · salida: " + str(default_output_dir()))
 

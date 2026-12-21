@@ -1,0 +1,2 @@
+# Estilo por defecto. Evita que se aplique una rustfmt.toml de una carpeta superior.
+style_edition = "2024"

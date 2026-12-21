@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-engines-status"
+description = "Enables the engines_status command without any pre-configured scope."
+commands.allow = ["engines_status"]
+
+[[permission]]
+identifier = "deny-engines-status"
+description = "Denies the engines_status command without any pre-configured scope."
+commands.deny = ["engines_status"]

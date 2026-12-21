@@ -1,0 +1,5 @@
+Este es el primer párrafo del guion. Habla de la mañana en la ciudad.
+
+El segundo párrafo cuenta otra cosa distinta, con una coma y un final.
+
+Y el tercer párrafo cierra la prueba con una despedida breve.

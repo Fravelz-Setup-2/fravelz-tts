@@ -1,0 +1,69 @@
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.prefix, expected /venv, got /repo/desktop/src-tauri/../.edge-venv
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /venv, got /repo/desktop/src-tauri/../.edge-venv
+Traceback (most recent call last):
+  File "/venv/lib/python3.14/site-packages/edge_tts/communicate.py", line 588, in stream
+    async for message in self.__stream():
+        yield message
+  File "/venv/lib/python3.14/site-packages/edge_tts/communicate.py", line 465, in __stream
+    ) as session, session.ws_connect(
+                  ~~~~~~~~~~~~~~~~~~^
+        f"{WSS_URL}&ConnectionId={connect_id()}"
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+        ssl=_SSL_CTX,
+        ^^^^^^^^^^^^^
+    ) as websocket:
+    ^
+  File "/venv/lib/python3.14/site-packages/aiohttp/client.py", line 1756, in __aenter__
+    self._resp: _RetType_co = await self._coro
+                              ^^^^^^^^^^^^^^^^
+  File "/venv/lib/python3.14/site-packages/aiohttp/client.py", line 1329, in _ws_connect
+    raise WSServerHandshakeError(
+    ...<5 lines>...
+    )
+aiohttp.client_exceptions.WSServerHandshakeError: 403, message='Invalid response status', url='ws://127.0.0.1:40857/edge?local=1&ConnectionId=e77b56478ccf479489ac604a482b68ca&Sec-MS-GEC=944340836FFC183E-523BF2F99CB091A19328BD4CC70570F78186A0E472EDA0EC121AF09983DC57A4&Sec-MS-GEC-Version=2-143.0.3650.75'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/repo/desktop/src-tauri/tests/fixtures/edge_local.py", line 58, in <module>
+    asyncio.run(main())
+    ~~~~~~~~~~~^^^^^^^^
+  File "/usr/lib/python3.14/asyncio/runners.py", line 205, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.14/asyncio/runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.14/asyncio/base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/repo/desktop/src-tauri/tests/fixtures/edge_local.py", line 55, in main
+    await amain()
+  File "/venv/lib/python3.14/site-packages/edge_tts/util.py", line 179, in amain
+    await _run_tts(args)
+  File "/venv/lib/python3.14/site-packages/edge_tts/util.py", line 95, in _run_tts
+    async for chunk in communicate.stream():
+    ...<12 lines>...
+            progress.render()
+  File "/venv/lib/python3.14/site-packages/edge_tts/communicate.py", line 596, in stream
+    async for message in self.__stream():
+        yield message
+  File "/venv/lib/python3.14/site-packages/edge_tts/communicate.py", line 465, in __stream
+    ) as session, session.ws_connect(
+                  ~~~~~~~~~~~~~~~~~~^
+        f"{WSS_URL}&ConnectionId={connect_id()}"
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+        ssl=_SSL_CTX,
+        ^^^^^^^^^^^^^
+    ) as websocket:
+    ^
+  File "/venv/lib/python3.14/site-packages/aiohttp/client.py", line 1756, in __aenter__
+    self._resp: _RetType_co = await self._coro
+                              ^^^^^^^^^^^^^^^^
+  File "/venv/lib/python3.14/site-packages/aiohttp/client.py", line 1329, in _ws_connect
+    raise WSServerHandshakeError(
+    ...<5 lines>...
+    )
+aiohttp.client_exceptions.WSServerHandshakeError: 403, message='Invalid response status', url='ws://127.0.0.1:40857/edge?local=1&ConnectionId=9c0032562d314d80bfc922084e57d450&Sec-MS-GEC=944340836FFC183E-523BF2F99CB091A19328BD4CC70570F78186A0E472EDA0EC121AF09983DC57A4&Sec-MS-GEC-Version=2-143.0.3650.75'

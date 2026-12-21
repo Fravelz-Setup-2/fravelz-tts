@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-engine-path-choose"
+description = "Enables the engine_path_choose command without any pre-configured scope."
+commands.allow = ["engine_path_choose"]
+
+[[permission]]
+identifier = "deny-engine-path-choose"
+description = "Denies the engine_path_choose command without any pre-configured scope."
+commands.deny = ["engine_path_choose"]

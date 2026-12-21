@@ -15,3 +15,20 @@ build/
 .env
 *.egg-info/
 src/*.egg-info/
+
+# App Tauri (desktop/)
+node_modules/
+desktop/dist/
+desktop/src-tauri/target/
+desktop/src-tauri/gen/
+desktop/.edge-venv/
+*.bak
+# Muestras de referencia de la fase 0 y fixtures de pruebas
+!desktop/f0/*.wav
+!desktop/f0/*.mp3
+!desktop/src-tauri/tests/fixtures/*.wav
+!desktop/src-tauri/tests/fixtures/*.mp3
+# makepkg (desktop/empaquetado)
+desktop/empaquetado/src/
+desktop/empaquetado/pkg/
+desktop/empaquetado/*.pkg.tar.*

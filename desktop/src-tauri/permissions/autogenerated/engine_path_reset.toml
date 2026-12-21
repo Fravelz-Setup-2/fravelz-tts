@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-engine-path-reset"
+description = "Enables the engine_path_reset command without any pre-configured scope."
+commands.allow = ["engine_path_reset"]
+
+[[permission]]
+identifier = "deny-engine-path-reset"
+description = "Denies the engine_path_reset command without any pre-configured scope."
+commands.deny = ["engine_path_reset"]

@@ -1,0 +1,4 @@
+# Entorno propio de la CLI edge-tts (scripts/install-edge.sh).
+# Versión probada en la migración a Tauri. Para actualizar: cambia el número,
+# vuelve a ejecutar el script y genera un audio con una voz en línea.
+edge-tts==7.3.1

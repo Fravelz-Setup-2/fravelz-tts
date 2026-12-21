@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-synth-start"
+description = "Enables the synth_start command without any pre-configured scope."
+commands.allow = ["synth_start"]
+
+[[permission]]
+identifier = "deny-synth-start"
+description = "Denies the synth_start command without any pre-configured scope."
+commands.deny = ["synth_start"]

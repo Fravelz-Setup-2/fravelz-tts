@@ -1,0 +1,44 @@
+# Maintainer: fravelz
+# Paquete local de la app Tauri, a partir de la plantilla de fravelz-ui/empaquetado.
+# Compila el árbol de trabajo (no una copia): el kit se consume por ruta relativa.
+# Uso: cd desktop/empaquetado && makepkg -f     (instalar es un paso aparte y manual)
+# Con cargo de rustup fuera de pacman: makepkg -f --nodeps
+pkgname=fravelz-tts-next
+pkgver=0.1.0
+pkgrel=1
+pkgdesc='Fravelz TTS (beta): texto a voz con edge-tts, Piper, Kokoro y clonación con Chatterbox'
+arch=('x86_64')
+license=('LicenseRef-propia')
+# alsa-lib: rodio sale por ALSA (normalmente enrutado a PipeWire).
+# python: solo para crear el entorno de edge-tts con install-edge.sh.
+# xdg-utils / xdg-desktop-portal: «Abrir carpeta» y el diálogo «Guardar como».
+depends=('webkit2gtk-4.1' 'gtk3' 'alsa-lib' 'xdg-utils')
+optdepends=('python: voces en línea (bash /usr/share/fravelz-tts-next/scripts/install-edge.sh)'
+            'curl: descargar Piper y sus voces (install-voices.sh)')
+makedepends=('cargo' 'nodejs>=22.12' 'npm')
+options=('!debug' '!lto')
+
+_raiz="$startdir/.."            # desktop/
+_repo="$startdir/../.."         # raíz del repositorio
+_tauri=src-tauri
+
+build() {
+  cd "$_raiz"
+  npm ci
+  npx tauri build --no-bundle
+}
+
+package() {
+  cd "$_raiz"
+  local _target="${CARGO_TARGET_DIR:-$_raiz/$_tauri/target}"
+  install -Dm755 "$_target/release/$pkgname" "$pkgdir/usr/bin/$pkgname"
+  install -Dm644 "$_repo/assets/fravelz-tts.svg" "$pkgdir/usr/share/icons/hicolor/scalable/apps/$pkgname.svg"
+  install -Dm644 "$_tauri/icons/128x128.png" "$pkgdir/usr/share/icons/hicolor/128x128/apps/$pkgname.png"
+  install -d "$pkgdir/usr/share/applications"
+  sed "s|@BIN@|/usr/bin/$pkgname|" "empaquetado/$pkgname.desktop.in" > "$pkgdir/usr/share/applications/$pkgname.desktop"
+  chmod 644 "$pkgdir/usr/share/applications/$pkgname.desktop"
+  # Las pistas de la app citan esta carpeta cuando el binario está en /usr/bin.
+  install -Dm755 "$_repo/scripts/install-voices.sh" "$pkgdir/usr/share/$pkgname/scripts/install-voices.sh"
+  install -Dm755 "$_repo/scripts/install-edge.sh" "$pkgdir/usr/share/$pkgname/scripts/install-edge.sh"
+  install -Dm644 requirements-edge.txt "$pkgdir/usr/share/$pkgname/scripts/requirements-edge.txt"
+}

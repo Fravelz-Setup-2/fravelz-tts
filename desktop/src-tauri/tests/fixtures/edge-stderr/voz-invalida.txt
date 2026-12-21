@@ -1,0 +1,42 @@
+Traceback (most recent call last):
+  File "/venv/bin/edge-tts", line 6, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/venv/lib/python3.14/site-packages/edge_tts/util.py", line 184, in main
+    asyncio.run(amain())
+    ~~~~~~~~~~~^^^^^^^^^
+  File "/usr/lib/python3.14/asyncio/runners.py", line 205, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.14/asyncio/runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.14/asyncio/base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/venv/lib/python3.14/site-packages/edge_tts/util.py", line 179, in amain
+    await _run_tts(args)
+  File "/venv/lib/python3.14/site-packages/edge_tts/util.py", line 71, in _run_tts
+    communicate = Communicate(
+        args.text,
+    ...<4 lines>...
+        proxy=args.proxy,
+    )
+  File "/venv/lib/python3.14/site-packages/edge_tts/communicate.py", line 342, in __init__
+    self.tts_config = TTSConfig(voice, rate, volume, pitch, boundary)
+                      ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 8, in __init__
+  File "/venv/lib/python3.14/site-packages/edge_tts/data_classes.py", line 69, in __post_init__
+    self.validate_string_param(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        "voice",
+        ^^^^^^^^
+        self.voice,
+        ^^^^^^^^^^^
+        r"^Microsoft Server Speech Text to Speech Voice \(.+,.+\)$",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/venv/lib/python3.14/site-packages/edge_tts/data_classes.py", line 40, in validate_string_param
+    raise ValueError(f"Invalid {param_name} '{param_value}'.")
+ValueError: Invalid voice 'foo'.

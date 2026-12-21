@@ -52,6 +52,10 @@ También arranca con `.venv/bin/python -m fravelz_tts` desde la carpeta del repo
 > [!TIP]
 > `bash scripts/install-voices.sh` baja solo las voces Piper si el entorno ya existe.
 
+## App nueva (beta)
+
+`desktop/` contiene la versión Tauri 2 + Vue 3, que convive con esta como `fravelz-tts-next` («Fravelz TTS (beta)»). Usa las mismas voces y la misma carpeta de salida, y añade motores locales que ya estén en el equipo: Kokoro-82M, Chatterbox (clonación de voz) y MeloTTS, si hay un entorno con su paquete. Cómo compilarla, probarla, empaquetarla y hacer el relevo: [desktop/README.md](desktop/README.md).
+
 ## Contribuir
 
 Repositorio de [FraVelz](https://github.com/FraVelz). El remoto está en Fravelz-Setup.

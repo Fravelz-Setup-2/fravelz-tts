@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Fravelz TTS (beta)
+GenericName=Texto a voz
+Comment=Convierte un guion en audio con voces en línea (edge-tts) o locales (Piper)
+Exec="@BIN@"
+Icon=fravelz-tts-next
+Terminal=false
+Categories=AudioVideo;Audio;
+Keywords=tts;voz;audio;guion;piper;edge;
+StartupNotify=true
+StartupWMClass=fravelz-tts-next

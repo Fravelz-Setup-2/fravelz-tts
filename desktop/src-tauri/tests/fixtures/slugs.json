@@ -1,0 +1,70 @@
+[
+ [
+  "Hola mundo",
+  "hola-mundo"
+ ],
+ [
+  "  Buenos días,  Colombia \n\n y más ",
+  "buenos-días-colombia-y-más"
+ ],
+ [
+  "¿Qué pasó? ¡Nada!",
+  "qué-pasó-nada"
+ ],
+ [
+  "",
+  "tts"
+ ],
+ [
+  "***",
+  "tts"
+ ],
+ [
+  "🙂",
+  "tts"
+ ],
+ [
+  "---",
+  "tts"
+ ],
+ [
+  "pingüino Ñandú ÁÉÍÓÚ",
+  "pingino-ñandú-áéíóú"
+ ],
+ [
+  "uno - dos",
+  "uno---dos"
+ ],
+ [
+  "ññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññ",
+  "ññññññññññññññññññññññññññññññññññññññññ"
+ ],
+ [
+  "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa bcd",
+  "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-"
+ ],
+ [
+  "árbol árbol árbol árbol árbol árbol árbol árbol árbol árbol árbol árbol ",
+  "árbol-árbol-árbol-árbol-árbol-árbol-árbo"
+ ],
+ [
+  "línea\tcon espacios raros",
+  "línea-con-espacios-raros"
+ ],
+ [
+  "!!! inicio raro !!!",
+  "inicio-raro"
+ ],
+ [
+  "2026: año 100%",
+  "2026-año-100"
+ ],
+ [
+  "a_b/c\\d..",
+  "abcd"
+ ],
+ [
+  "../../etc/passwd",
+  "etcpasswd"
+ ]
+]

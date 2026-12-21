@@ -1,0 +1,28 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "La ventana solo escucha eventos y llama a los comandos propios; el zoom es Ctrl con + y -",
+  "windows": ["main"],
+  "permissions": [
+    "core:event:allow-listen",
+    "core:event:allow-unlisten",
+    "core:webview:allow-set-webview-zoom",
+    "allow-voices-list",
+    "allow-engines-status",
+    "allow-synth-start",
+    "allow-synth-cancel",
+    "allow-audio-play",
+    "allow-audio-pause",
+    "allow-audio-resume",
+    "allow-audio-stop",
+    "allow-audio-seek",
+    "allow-output-save-as",
+    "allow-output-open-folder",
+    "allow-settings-get",
+    "allow-settings-set",
+    "allow-references-list",
+    "allow-reference-choose",
+    "allow-engine-path-choose",
+    "allow-engine-path-reset"
+  ]
+}

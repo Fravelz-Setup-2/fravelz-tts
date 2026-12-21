@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-output-save-as"
+description = "Enables the output_save_as command without any pre-configured scope."
+commands.allow = ["output_save_as"]
+
+[[permission]]
+identifier = "deny-output-save-as"
+description = "Denies the output_save_as command without any pre-configured scope."
+commands.deny = ["output_save_as"]

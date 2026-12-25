@@ -1,5 +1,7 @@
 <script setup lang="ts">
+import { AvisoEstado } from '@fravelz/vue'
 import { computed, useId } from 'vue'
+import { useOnline } from '../composables/useOnline'
 import { engineInfo, ENGINES } from '../lib/engines'
 import type { EngineKind } from '../lib/types'
 import { useCatalog } from '../stores/catalog'
@@ -11,6 +13,9 @@ const catalog = useCatalog()
 const settings = useSettings()
 const synthesis = useSynthesis()
 const id = useId()
+const online = useOnline()
+/** Piper es el motor sin red de respaldo, si se puede usar. */
+const piperReady = computed(() => !catalog.problem('offline', settings.values.offlineVoice))
 const engine = computed({
   get: () => settings.values.engine,
   set: (value: EngineKind) => settings.update({ engine: value }),
@@ -26,7 +31,7 @@ const options = computed(() =>
 <template>
   <div class="flex min-w-0 flex-col gap-2">
     <!-- Uno que falta también se puede elegir: así se ve qué hacer para tenerlo. -->
-    <fieldset class="min-w-0">
+    <fieldset class="min-w-0" :aria-busy="!catalog.status && catalog.checking">
       <legend class="mb-2 text-14 font-medio">Motor</legend>
       <div class="flex flex-col gap-px rounded-control border border-borde-control bg-superficie-hundida">
         <label
@@ -50,5 +55,15 @@ const options = computed(() =>
     </fieldset>
     <p class="text-12 text-texto-suave">{{ engineInfo(engine).detail }}</p>
     <InstallNotice v-if="synthesis.problem" :error="synthesis.problem" />
+    <AvisoEstado
+      v-else-if="engine === 'online' && !online"
+      tipo="aviso"
+      titulo="Parece que no hay conexión"
+      :accion="piperReady ? 'Usar Piper' : undefined"
+      persistente
+      @accion="engine = 'offline'"
+    >
+      edge-tts necesita internet. Piper, Kokoro y MeloTTS trabajan sin red.
+    </AvisoEstado>
   </div>
 </template>

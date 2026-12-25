@@ -16,6 +16,8 @@ interface Job {
 }
 
 const EXTERNAL = ['NETWORK', 'EDGE_REJECTED', 'TIMEOUT']
+/** Fallos pasajeros: tiene sentido volver a intentarlo sin cambiar nada. */
+const RETRYABLE = [...EXTERNAL, 'ENGINE_FAILED', 'OUT_OF_MEMORY', 'IO', 'BUSY']
 
 /** Guion y trabajo activo. Solo hay uno a la vez. */
 export const useSynthesis = defineStore('synthesis', () => {
@@ -43,7 +45,7 @@ export const useSynthesis = defineStore('synthesis', () => {
     if (error.code === 'EMPTY_TEXT') return void (textError.value = error.message)
     const offerLocal =
       engine === 'online' && EXTERNAL.includes(error.code) && !catalog.problem('offline', settings.values.offlineVoice)
-    messages.showError(error, offerLocal)
+    messages.showError(error, offerLocal, !offerLocal && RETRYABLE.includes(error.code))
     // Pudo desaparecer un motor desde la última comprobación.
     if (['ENGINE_MISSING', 'MODEL_MISSING', 'REFERENCE_MISSING'].includes(error.code)) void catalog.refresh()
   }

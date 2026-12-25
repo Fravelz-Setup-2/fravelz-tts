@@ -2,6 +2,7 @@ import { flushPromises, mount } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { nextTick } from 'vue'
+import CatalogNotice from '../../src/components/CatalogNotice.vue'
 import CloneControls from '../../src/components/CloneControls.vue'
 import EnginePaths from '../../src/components/EnginePaths.vue'
 import EngineSelector from '../../src/components/EngineSelector.vue'
@@ -12,6 +13,7 @@ import VoiceSelect from '../../src/components/VoiceSelect.vue'
 import BarraReproduccion from '../../src/components/ui/BarraReproduccion.vue'
 import type { SynthEvent } from '../../src/lib/types'
 import { useCatalog } from '../../src/stores/catalog'
+import { useMessages } from '../../src/stores/messages'
 import { useSettings } from '../../src/stores/settings'
 import { useSynthesis } from '../../src/stores/synthesis'
 import { channel, ipc, SETTINGS, status } from './mock-ipc'
@@ -258,5 +260,44 @@ describe('BarraReproduccion', () => {
   it('desactivada sin audio', () => {
     const w = montar(BarraReproduccion, { ...props, estado: 'stopped', desactivada: true })
     expect(w.find('input[type="range"]').attributes('disabled')).toBeDefined()
+  })
+})
+
+describe('estados de carga, vacío y error', () => {
+  it('sin respuesta de Rust avisa de forma fija y «Reintentar» vuelve a preguntar', async () => {
+    ipc.enginesStatus.mockRejectedValueOnce({ code: 'IO', message: 'No contesta', hint: null })
+    await useCatalog().refresh()
+    const w = montar(CatalogNotice)
+    expect(w.text()).toContain('No se pudo comprobar qué motores hay')
+    await w.findAll('button').find((b) => b.text().includes('Reintentar'))!.trigger('click')
+    await flushPromises()
+    expect(useCatalog().statusError).toBeNull()
+    expect(w.text()).toBe('')
+  })
+  it('mientras llegan las voces enseña un hueco y no un selector vacío', async () => {
+    useCatalog().$patch({ voices: [] })
+    let soltar: () => void = () => {}
+    ipc.voices.mockImplementationOnce(() => new Promise((r) => (soltar = () => r([]))))
+    const carga = useCatalog().retry()
+    const w = montar(VoiceSelect)
+    await nextTick()
+    expect(w.find('[aria-busy="true"]').exists()).toBe(true)
+    expect(w.find('select').exists()).toBe(false)
+    soltar()
+    await carga
+    await nextTick()
+    expect(w.find('select').attributes('disabled')).toBeDefined()
+  })
+  it('sin audios de referencia explica qué hacer', async () => {
+    ipc.references.mockResolvedValueOnce([])
+    await useCatalog().refresh()
+    expect(montar(CloneControls).text()).toContain('No hay audios de referencia')
+  })
+  it('un fallo pasajero de la síntesis ofrece reintentar', async () => {
+    useSynthesis().text = 'Hola'
+    ipc.synthStart.mockRejectedValueOnce({ code: 'ENGINE_FAILED', message: 'Falló el motor', hint: null })
+    await useSynthesis().start()
+    expect(useMessages().current).toMatchObject({ kind: 'error', retry: true })
+    expect(montar(StatusMessage).text()).toContain('Reintentar')
   })
 })

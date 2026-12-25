@@ -2,15 +2,18 @@ import { defineStore } from 'pinia'
 import { computed, ref, shallowRef } from 'vue'
 import { ipc } from '../lib/ipc'
 import type { AppError, EngineKind, EnginesStatus, Reference, Voice } from '../lib/types'
-import { useMessages } from './messages'
 
 /** Voces, motores y modelos disponibles. */
 export const useCatalog = defineStore('catalog', () => {
-  const messages = useMessages()
   const voices = shallowRef<Voice[]>([])
   const status = shallowRef<EnginesStatus | null>(null)
   const references = shallowRef<Reference[] | null>(null)
   const checking = ref(false)
+  /** Mientras llega la primera lista de voces. */
+  const loadingVoices = ref(false)
+  /** Por qué no se pudo leer la lista de voces o el estado de los motores. */
+  const voicesError = shallowRef<AppError | null>(null)
+  const statusError = shallowRef<AppError | null>(null)
   let again = false
 
   /** De los motores locales de Python avisa `synthesis.problem` cuando se eligen. */
@@ -62,25 +65,39 @@ export const useCatalog = defineStore('catalog', () => {
         again = false
         ;[status.value, references.value] = await Promise.all([ipc.enginesStatus(), ipc.references()])
       } while (again)
+      statusError.value = null
     } catch (error) {
-      messages.showError(error as AppError)
+      // Lo enseña CatalogNotice, fijo y con «Reintentar».
+      statusError.value = error as AppError
     } finally {
       checking.value = false
     }
   }
 
-  async function load() {
-    const loading = refresh()
+  async function loadVoices() {
+    if (loadingVoices.value) return
+    loadingVoices.value = true
     try {
       voices.value = await ipc.voices()
+      voicesError.value = null
     } catch (error) {
-      messages.showError(error as AppError)
+      voicesError.value = error as AppError
+    } finally {
+      loadingVoices.value = false
     }
-    await loading
+  }
+
+  async function load() {
+    await Promise.all([refresh(), loadVoices()])
+  }
+
+  /** Vuelve a pedir lo que falló, sin repetir lo que ya llegó. */
+  async function retry() {
+    await Promise.all([refresh(), voicesError.value || !voices.value.length ? loadVoices() : undefined])
   }
 
   return {
-    voices, status, references, checking, incomplete,
-    voicesOf, installed, problem, referenceProblem, refresh, load,
+    voices, status, references, checking, loadingVoices, voicesError, statusError, incomplete,
+    voicesOf, installed, problem, referenceProblem, refresh, load, retry,
   }
 })

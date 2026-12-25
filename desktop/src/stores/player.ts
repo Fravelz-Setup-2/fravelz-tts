@@ -13,6 +13,7 @@ export const usePlayer = defineStore('player', () => {
   const positionMs = ref(0)
   const durationMs = ref(0)
   const saving = ref(false)
+  const opening = ref(false)
   const playing = computed(() => state.value === 'playing')
 
   async function attempt(action: () => Promise<void>) {
@@ -66,10 +67,15 @@ export const usePlayer = defineStore('player', () => {
         saving.value = false
       }
     })
-  const openFolder = () => attempt(() => ipc.openFolder())
+  async function openFolder() {
+    if (opening.value) return
+    opening.value = true
+    await attempt(() => ipc.openFolder())
+    opening.value = false
+  }
 
   return {
-    output, state, positionMs, durationMs, saving, playing,
+    output, state, positionMs, durationMs, saving, opening, playing,
     load, onState, onPosition, toggle, stop, seek, saveAs, openFolder,
   }
 })

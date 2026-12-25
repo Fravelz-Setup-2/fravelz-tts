@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AvisoEstado, BotonBase, SelectorBase } from '@fravelz/vue'
+import { AvisoEstado, BotonBase, EstadoVacio, SelectorBase } from '@fravelz/vue'
 import { computed, ref } from 'vue'
 import { CLONE_LANGUAGES } from '../lib/engines'
 import { clock } from '../lib/format'
@@ -8,6 +8,7 @@ import { useCatalog } from '../stores/catalog'
 import { useMessages } from '../stores/messages'
 import { CLONE_DEFAULTS, useSettings } from '../stores/settings'
 import ControlRango from './ui/ControlRango.vue'
+import Esqueleto from './ui/Esqueleto.vue'
 
 /** Referencia y parámetros de Chatterbox. Los rangos son los de `CloneOptions` en Rust. */
 const catalog = useCatalog()
@@ -57,8 +58,18 @@ const reset = () => settings.update({ clone: { ...CLONE_DEFAULTS, reference: set
     <AvisoEstado tipo="aviso" titulo="Clona solo tu voz o una con permiso" persistente>
       La persona de la referencia tiene que haber dado su consentimiento.
     </AvisoEstado>
-    <div class="flex flex-col gap-2">
-      <SelectorBase v-model="reference" etiqueta="Voz de referencia" :opciones="references" texto-vacio="Elige un audio" />
+    <div class="flex flex-col gap-2" :aria-busy="catalog.references === null && catalog.checking">
+      <template v-if="catalog.references === null && catalog.checking">
+        <p class="text-14 font-medio">Voz de referencia</p>
+        <Esqueleto alto="2.5rem" />
+        <p role="status" class="sr-only">Buscando audios de referencia…</p>
+      </template>
+      <EstadoVacio
+        v-else-if="catalog.references?.length === 0"
+        titulo="No hay audios de referencia"
+        texto="Chatterbox imita la voz de un audio. Elige un WAV de unos segundos o revisa su carpeta en «Rutas de los motores…»."
+      />
+      <SelectorBase v-else v-model="reference" etiqueta="Voz de referencia" :opciones="references" texto-vacio="Elige un audio" />
       <BotonBase tamano="compacto" class="self-start" :cargando="choosing" texto-cargando="Eligiendo…" @click="choose">
         Elegir otro archivo…
       </BotonBase>

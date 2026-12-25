@@ -12,8 +12,8 @@ const empty = computed(() => !player.output)
 const actions = computed(
   () =>
     [
-      { id: 'save', texto: 'Guardar como…', icono: IconSave, desactivada: empty.value },
-      { id: 'folder', texto: 'Abrir carpeta', icono: IconoCarpeta },
+      { id: 'save', texto: 'Guardar como…', icono: IconSave, desactivada: empty.value || player.saving, cargando: player.saving },
+      { id: 'folder', texto: 'Abrir carpeta', icono: IconoCarpeta, desactivada: player.opening, cargando: player.opening },
     ] as const,
 )
 const run = (id: 'save' | 'folder') => (id === 'save' ? player.saveAs() : player.openFolder())
@@ -37,7 +37,13 @@ const run = (id: 'save' | 'folder') => (id === 'save' ? player.saveAs() : player
       <span :title="player.output?.name">{{ player.output?.name ?? 'Genera un audio para escucharlo y guardarlo' }}</span>
     </BarraReproduccion>
     <div class="hidden shrink-0 items-center gap-2 medio:flex">
-      <BotonBase v-for="a in actions" :key="a.id" :desactivado="'desactivada' in a && a.desactivada" @click="run(a.id)">
+      <BotonBase
+        v-for="a in actions"
+        :key="a.id"
+        :desactivado="a.desactivada && !a.cargando"
+        :cargando="a.cargando"
+        @click="run(a.id)"
+      >
         <template #icono><component :is="a.icono" width="16" height="16" /></template>
         {{ a.texto }}
       </BotonBase>

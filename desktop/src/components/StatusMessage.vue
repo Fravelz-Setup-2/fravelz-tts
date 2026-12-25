@@ -40,9 +40,9 @@ const elapsed = computed(() => (synthesis.job ? Math.max(now.value - synthesis.j
       :key="messages.current.title"
       tipo="error"
       :titulo="messages.current.title"
-      :accion="messages.current.offerLocal && !synthesis.running ? 'Generar con el motor local' : undefined"
+      :accion="synthesis.running ? undefined : messages.current.offerLocal ? 'Generar con el motor local' : messages.current.retry ? 'Reintentar' : undefined"
       class="mb-2"
-      @accion="synthesis.startWithLocal()"
+      @accion="messages.current.offerLocal ? synthesis.startWithLocal() : synthesis.start()"
       @cerrar="messages.clear()"
     >
       {{ messages.current.detail }}

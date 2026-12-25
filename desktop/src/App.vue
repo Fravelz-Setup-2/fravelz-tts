@@ -2,6 +2,7 @@
 import { SelectorTema, TarjetaBase, useAtajos } from '@fravelz/vue'
 import { useEventoTauri } from '@fravelz/vue/tauri'
 import { nextTick, onBeforeUnmount, onMounted, useTemplateRef } from 'vue'
+import CatalogNotice from './components/CatalogNotice.vue'
 import CloneControls from './components/CloneControls.vue'
 import EnginePaths from './components/EnginePaths.vue'
 import EngineSelector from './components/EngineSelector.vue'
@@ -75,6 +76,7 @@ onBeforeUnmount(() => window.removeEventListener('focus', recheck))
       <ScriptEditor ref="editor" class="shrink-0 grow" />
       <TarjetaBase titulo="Ajustes de voz" class="shrink-0 lateral:max-h-full lateral:self-start lateral:overflow-y-auto">
         <div class="grid gap-4 medio:grid-cols-2 medio:gap-x-5 lateral:grid-cols-1">
+          <CatalogNotice class="medio:col-span-2 lateral:col-span-1" />
           <EngineSelector />
           <div class="flex min-w-0 flex-col gap-4">
             <CloneControls v-if="settings.values.engine === 'chatterbox'" />

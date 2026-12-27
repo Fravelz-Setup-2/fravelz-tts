@@ -14,6 +14,7 @@ const COMMANDS: &[&str] = &[
     "output_open_folder",
     "settings_get",
     "settings_set",
+    "theme_visible",
     "references_list",
     "reference_choose",
     "engine_path_choose",

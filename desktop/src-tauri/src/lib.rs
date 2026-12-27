@@ -13,10 +13,11 @@ pub mod service;
 pub mod settings;
 pub mod storage;
 pub mod voices;
+pub mod window;
 
 use std::sync::Arc;
 
-use tauri::webview::{Color, PageLoadEvent};
+use tauri::webview::PageLoadEvent;
 use tauri::{App, Builder, Manager, RunEvent, Runtime};
 use tokio::signal::unix::{SignalKind, signal};
 
@@ -26,7 +27,7 @@ use engines::piper::PiperEngine;
 use engines::python::{Model, PythonEngine};
 use paths::AppPaths;
 use service::{Engines, SynthService};
-use settings::{SettingsStore, Theme};
+use settings::SettingsStore;
 
 /// Registra plugins y comandos. Las pruebas lo usan con un entorno simulado.
 pub fn configure<R: Runtime>(builder: Builder<R>) -> Builder<R> {
@@ -37,7 +38,7 @@ pub fn configure<R: Runtime>(builder: Builder<R>) -> Builder<R> {
         // Nace oculta y se muestra ya cargada, para no enseñar una ventana vacía.
         .on_page_load(|webview, payload| {
             if payload.event() == PageLoadEvent::Finished {
-                let _ = webview.window().show();
+                window::loaded(webview);
             }
         })
         .invoke_handler(tauri::generate_handler![
@@ -54,6 +55,7 @@ pub fn configure<R: Runtime>(builder: Builder<R>) -> Builder<R> {
             commands::output::output_open_folder,
             commands::settings::settings_get,
             commands::settings::settings_set,
+            commands::settings::theme_visible,
             commands::local::references_list,
             commands::local::reference_choose,
             commands::local::engine_path_choose,
@@ -82,6 +84,7 @@ pub fn setup<R: Runtime>(
     let handle = app.handle().clone();
     let player = AudioPlayer::spawn(output, move |event| commands::audio::emit(&handle, event));
     app.manage(settings);
+    app.manage(window::Reveal::default());
     app.manage(Arc::new(service));
     app.manage(player);
     Ok(())
@@ -92,7 +95,7 @@ pub fn run() {
         .setup(|app| {
             let paths = AppPaths::from_env().ok_or("no se encontró la carpeta personal")?;
             setup(app, paths, audio::default_output())?;
-            paint_background(app);
+            window::create(app)?;
             exit_on_signals(app);
             Ok(())
         })
@@ -104,27 +107,6 @@ pub fn run() {
                 tauri::async_runtime::block_on(async move { service.shutdown().await });
             }
         });
-}
-
-/// `--fondo` del tema elegido, para que no haya un destello blanco antes del
-/// primer pintado.
-fn paint_background<R: Runtime>(app: &App<R>) {
-    let Some(window) = app.get_webview_window("main") else {
-        return;
-    };
-    let dark = match app.state::<SettingsStore<R>>().get().theme {
-        Theme::Claro => false,
-        Theme::Oscuro => true,
-        Theme::Sistema => window
-            .theme()
-            .is_ok_and(|theme| theme == tauri::Theme::Dark),
-    };
-    let color = if dark {
-        Color(0x05, 0x0a, 0x14, 0xff)
-    } else {
-        Color(0xf4, 0xf8, 0xfc, 0xff)
-    };
-    let _ = window.set_background_color(Some(color));
 }
 
 /// Al cerrar la sesión o con Ctrl+C también hay que pasar por `RunEvent::Exit`;

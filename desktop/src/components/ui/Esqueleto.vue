@@ -7,7 +7,7 @@ withDefaults(defineProps<{ alto?: string; ancho?: string }>(), { alto: '1rem', a
 <template>
   <span
     aria-hidden="true"
-    class="esqueleto-pulso block rounded-control bg-superficie-elevada"
+    class="esqueleto-pulso block rounded-control bg-esqueleto"
     :style="{ height: alto, width: ancho }"
   />
 </template>
@@ -19,7 +19,7 @@ withDefaults(defineProps<{ alto?: string; ancho?: string }>(), { alto: '1rem', a
 }
 @keyframes esqueleto-pulso {
   50% {
-    opacity: 0.55;
+    opacity: 0.65;
   }
 }
 @media (prefers-reduced-motion: reduce) {

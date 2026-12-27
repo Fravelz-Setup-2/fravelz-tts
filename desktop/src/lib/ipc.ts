@@ -32,6 +32,7 @@ export const ipc = {
   openFolder: () => call<void>('output_open_folder'),
   settings: () => call<Settings>('settings_get'),
   saveSettings: (settings: Settings) => call<Settings>('settings_set', { settings }),
+  rememberTheme: (theme: 'claro' | 'oscuro') => call<void>('theme_visible', { theme }),
   references: () => call<Reference[]>('references_list'),
   // Rust abre el diálogo y valida: la ventana nunca envía una ruta. `null` si se cancela.
   chooseReference: () => call<Settings | null>('reference_choose'),

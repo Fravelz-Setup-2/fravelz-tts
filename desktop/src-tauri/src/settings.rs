@@ -15,12 +15,22 @@ use crate::voices::{self, EngineKind};
 
 const FILE: &str = "settings.json";
 const KEY: &str = "settings";
+const VISIBLE_KEY: &str = "temaVisible";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum Theme {
     #[default]
     Sistema,
+    Claro,
+    Oscuro,
+}
+
+/// El tema que se ve, ya resuelto. Con «Sistema» da el color de la ventana
+/// antes de cargar la página: `window.theme()` no siempre coincide con ella.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum VisibleTheme {
     Claro,
     Oscuro,
 }
@@ -123,6 +133,21 @@ impl<R: Runtime> SettingsStore<R> {
 
     pub fn get(&self) -> Settings {
         self.current.lock().unwrap().clone()
+    }
+
+    /// El último tema que se vio, si se guardó.
+    pub fn visible_theme(&self) -> Option<VisibleTheme> {
+        serde_json::from_value(self.store.get(VISIBLE_KEY)?).ok()
+    }
+
+    pub fn remember_visible_theme(&self, theme: VisibleTheme) -> Result<()> {
+        // El mismo cerrojo que `change`: los dos escriben el archivo.
+        let _current = self.current.lock().unwrap();
+        if self.visible_theme() == Some(theme) {
+            return Ok(());
+        }
+        self.store.set(VISIBLE_KEY, serde_json::json!(theme));
+        self.store.save().map_err(store_error)
     }
 
     pub fn set(&self, settings: Settings) -> Result<Settings> {

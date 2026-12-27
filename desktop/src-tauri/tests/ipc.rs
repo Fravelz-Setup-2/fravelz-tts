@@ -184,6 +184,14 @@ fn contrato_de_los_comandos() {
         serde_json::from_str(&fs::read_to_string(&settings_file).unwrap()).unwrap();
     assert_eq!(on_disk["settings"], saved);
 
+    // El tema que se ve se guarda aparte, sin tocar las preferencias.
+    call(&window, "theme_visible", json!({ "theme": "claro" })).unwrap();
+    assert!(call(&window, "theme_visible", json!({ "theme": "sistema" })).is_err());
+    let on_disk: Value =
+        serde_json::from_str(&fs::read_to_string(&settings_file).unwrap()).unwrap();
+    assert_eq!(on_disk["temaVisible"], "claro");
+    assert_eq!(on_disk["settings"], saved);
+
     // Rutas: solo Rust las cambia, tras validarlas, y los motores las siguen.
     let store = app.state::<SettingsStore<MockRuntime>>();
     let refused = store.set_path(PathKey::KokoroPython, Some(Path::new("/bin/sh")));

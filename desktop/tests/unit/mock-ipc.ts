@@ -92,6 +92,7 @@ export const ipc = {
   openFolder: vi.fn(async () => {}),
   settings: vi.fn(async () => ({ ...SETTINGS })),
   saveSettings: vi.fn(async (s: Settings) => s),
+  rememberTheme: vi.fn(async (_theme: 'claro' | 'oscuro') => {}),
   references: vi.fn(async () => REFERENCES),
   chooseReference: vi.fn(async (): Promise<Settings | null> => null),
   chooseEnginePath: vi.fn(async (_key: PathKey): Promise<Settings | null> => null),
